@@ -68,7 +68,7 @@ jobs:
           # A 1.x patch released after 2.0.0 must not become "Latest" on GitHub
           highest=$(git tag -l 'v*' | sed -E 's/^v([0-9]+).*/\1/' | grep -E '^[0-9]+$' | sort -n | tail -1)
           if [ -z "$highest" ] || [ "$MAJOR" -ge "$highest" ]; then echo "latest=true"; else echo "latest=false"; fi | tee -a "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-notes
           path: release-notes.md
